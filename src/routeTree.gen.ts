@@ -14,6 +14,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppDashboardWorkerRouteImport } from './routes/_app.dashboard.worker'
+import { Route as AppDashboardEmployerRouteImport } from './routes/_app.dashboard.employer'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -39,17 +40,24 @@ const AppDashboardWorkerRoute = AppDashboardWorkerRouteImport.update({
   path: '/dashboard/worker',
   getParentRoute: () => AppRoute,
 } as any)
+const AppDashboardEmployerRoute = AppDashboardEmployerRouteImport.update({
+  id: '/dashboard/employer',
+  path: '/dashboard/employer',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/dashboard/employer': typeof AppDashboardEmployerRoute
   '/dashboard/worker': typeof AppDashboardWorkerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/dashboard/employer': typeof AppDashboardEmployerRoute
   '/dashboard/worker': typeof AppDashboardWorkerRoute
 }
 export interface FileRoutesById {
@@ -58,19 +66,26 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/_app/dashboard/employer': typeof AppDashboardEmployerRoute
   '/_app/dashboard/worker': typeof AppDashboardWorkerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/signup' | '/dashboard/worker'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/dashboard/employer'
+    | '/dashboard/worker'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/signup' | '/dashboard/worker'
+  to: '/' | '/login' | '/signup' | '/dashboard/employer' | '/dashboard/worker'
   id:
     | '__root__'
     | '/'
     | '/_app'
     | '/login'
     | '/signup'
+    | '/_app/dashboard/employer'
     | '/_app/dashboard/worker'
   fileRoutesById: FileRoutesById
 }
@@ -118,14 +133,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardWorkerRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/dashboard/employer': {
+      id: '/_app/dashboard/employer'
+      path: '/dashboard/employer'
+      fullPath: '/dashboard/employer'
+      preLoaderRoute: typeof AppDashboardEmployerRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppDashboardEmployerRoute: typeof AppDashboardEmployerRoute
   AppDashboardWorkerRoute: typeof AppDashboardWorkerRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppDashboardEmployerRoute: AppDashboardEmployerRoute,
   AppDashboardWorkerRoute: AppDashboardWorkerRoute,
 }
 
