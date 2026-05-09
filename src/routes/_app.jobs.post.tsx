@@ -25,13 +25,13 @@ const CATS = ["Electrical", "Plumbing", "Carpentry", "Painting", "HVAC", "Masonr
 function PostJob() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({
-    title: "Electrician — Residential",
-    category: "Electrical",
-    description: "Need 2 electricians for a 3BHK rewiring project. 2-day work.",
-    location: "Indiranagar, Bengaluru",
+    title: "",
+    category: "",
+    description: "",
+    location: "",
     radius: 8,
-    wage: 1000,
-    urgent: true,
+    wage: 0,
+    urgent: false,
   });
   const [published, setPublished] = useState(false);
 
@@ -125,7 +125,7 @@ function PostJob() {
               <input type="range" min={400} max={2500} step={50} value={form.wage} onChange={(e) => update("wage", +e.target.value)} className="w-full accent-primary" />
               <div className="mt-2 text-xs text-muted-foreground flex items-center gap-2">
                 <Sparkles className="size-3 text-primary" />
-                AI suggests <span className="font-semibold text-foreground">₹950 – ₹1,100/day</span> for this category & area.
+                AI suggests a fair wage range for this category & area.
               </div>
             </Field>
           </div>
@@ -155,7 +155,7 @@ function PostJob() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground flex items-center gap-2">
-              <Clock className="size-3" /> Typical first applicant in <b className="text-foreground">~7 minutes</b>.
+              <Clock className="size-3" /> AI will notify matched workers in real time.
             </p>
           </div>
         )}
@@ -210,9 +210,9 @@ function Published() {
       <h1 className="text-3xl font-bold">Your job is live!</h1>
       <p className="text-muted-foreground">AI is notifying matched workers via app, WhatsApp, and IVR right now.</p>
       <div className="grid sm:grid-cols-3 gap-3 text-left">
-        <Mini k="Notified" v="48 workers" icon={<Users className="size-4" />} />
-        <Mini k="ETA first applicant" v="~7 min" icon={<Clock className="size-4" />} />
-        <Mini k="Match strength" v="96%" icon={<Sparkles className="size-4" />} />
+        <Mini k="Notified" v="—" icon={<Users className="size-4" />} />
+        <Mini k="ETA first applicant" v="—" icon={<Clock className="size-4" />} />
+        <Mini k="Match strength" v="—" icon={<Sparkles className="size-4" />} />
       </div>
       <div className="flex justify-center gap-3 pt-2">
         <Link to="/dashboard/employer" className="px-5 py-2.5 rounded-xl text-sm font-semibold gradient-primary text-primary-foreground glow">View Dashboard</Link>

@@ -12,11 +12,7 @@ export const Route = createFileRoute("/_app/admin")({
   component: Admin,
 });
 
-const PERF = [
-  { name: "Match Accuracy", value: 96, fill: "oklch(0.74 0.18 165)" },
-  { name: "Trust Coverage", value: 88, fill: "oklch(0.72 0.2 220)" },
-  { name: "Response Rate", value: 81, fill: "oklch(0.68 0.2 285)" },
-];
+const PERF: { name: string; value: number; fill: string }[] = [];
 
 function Admin() {
   return (
@@ -29,10 +25,10 @@ function Admin() {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Workers" value="184,302" sub="+2,418 this week" icon={<Users className="size-5" />} />
-        <StatCard label="Active Jobs" value="42,118" sub="Live now" icon={<Briefcase className="size-5" />} accent="accent" />
-        <StatCard label="Avg. Hiring Speed" value="11 min" sub="−24% MoM" icon={<Clock className="size-5" />} accent="secondary" />
-        <StatCard label="AI Match Accuracy" value="96.2%" sub="+1.4 pts" icon={<Brain className="size-5" />} />
+        <StatCard label="Total Workers" value="—" icon={<Users className="size-5" />} />
+        <StatCard label="Active Jobs" value="—" icon={<Briefcase className="size-5" />} accent="accent" />
+        <StatCard label="Avg. Hiring Speed" value="—" icon={<Clock className="size-5" />} accent="secondary" />
+        <StatCard label="AI Match Accuracy" value="—" icon={<Brain className="size-5" />} />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
@@ -98,13 +94,7 @@ function Admin() {
         <div className="glass rounded-2xl p-5 card-shadow">
           <h2 className="font-semibold text-lg mb-4 flex items-center gap-2"><Activity className="size-4 text-primary" /> Recent Events</h2>
           <ul className="space-y-3 text-sm">
-            {[
-              "Ravi Kumar matched at 96% — BrightHomes",
-              "12 new workers verified in Mumbai",
-              "Trust score recalibrated for HVAC category",
-              "WhatsApp bot served 1,204 queries today",
-              "AI model v2.3 deployed (+1.4% accuracy)",
-            ].map((e, i) => (
+            {[].map((e: string, i: number) => (
               <li key={i} className="flex gap-3">
                 <span className="mt-2 size-2 rounded-full gradient-primary shrink-0" />
                 <span>{e}</span>

@@ -28,10 +28,10 @@ function EmployerDashboard() {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Active Jobs" value="12" sub="3 closing today" icon={<Briefcase className="size-5" />} />
-        <StatCard label="Total Applicants" value="284" sub="+38 this week" icon={<Users className="size-5" />} accent="accent" />
-        <StatCard label="Avg. Hiring Speed" value="11m" sub="−24% vs last month" icon={<Clock className="size-5" />} accent="secondary" />
-        <StatCard label="Match Accuracy" value="96%" sub="AI score" icon={<Target className="size-5" />} />
+        <StatCard label="Active Jobs" value="—" icon={<Briefcase className="size-5" />} />
+        <StatCard label="Total Applicants" value="—" icon={<Users className="size-5" />} accent="accent" />
+        <StatCard label="Avg. Hiring Speed" value="—" icon={<Clock className="size-5" />} accent="secondary" />
+        <StatCard label="Match Accuracy" value="—" icon={<Target className="size-5" />} />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">

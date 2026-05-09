@@ -7,8 +7,8 @@ export const Route = createFileRoute("/_app/matching")({
   component: Matching,
 });
 
-const SKILLS = ["Wiring", "Switchboard install", "Electrical safety", "Inverter setup", "Fault diagnosis"];
-const REQS = ["Residential wiring", "Switchboards", "Safety certified", "Inverter knowledge", "Local language"];
+const SKILLS: string[] = [];
+const REQS: string[] = [];
 
 function Matching() {
   return (
@@ -17,7 +17,7 @@ function Matching() {
         <h1 className="text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-3">
           AI Matching <AIBadge>Live</AIBadge>
         </h1>
-        <p className="text-sm text-muted-foreground">How our model matched Ravi Kumar to "Electrician — Residential" at BrightHomes.</p>
+        <p className="text-sm text-muted-foreground">How our model matches workers to jobs.</p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
@@ -33,7 +33,7 @@ function Matching() {
             <div className="absolute inset-0 gradient-primary blur-2xl opacity-50" />
             <div className="relative size-32 rounded-full gradient-primary grid place-items-center glow animate-pulse-glow">
               <div className="text-center">
-                <div className="text-4xl font-bold text-primary-foreground">96%</div>
+                <div className="text-4xl font-bold text-primary-foreground">—</div>
                 <div className="text-[10px] uppercase tracking-widest text-primary-foreground/80">AI Match</div>
               </div>
             </div>
@@ -53,9 +53,9 @@ function Matching() {
 
       <div className="grid md:grid-cols-3 gap-4">
         {[
-          { icon: Brain, title: "Skill Overlap", value: "5 / 5", desc: "All required skills present in worker profile." },
-          { icon: Sparkles, title: "Reputation", value: "Trust 92", desc: "Above local average for this category." },
-          { icon: Wallet, title: "Suggested Fair Wage", value: "₹950 – ₹1,100/day", desc: "Based on demand, distance & history." },
+          { icon: Brain, title: "Skill Overlap", value: "—", desc: "All required skills present in worker profile." },
+          { icon: Sparkles, title: "Reputation", value: "—", desc: "Above local average for this category." },
+          { icon: Wallet, title: "Suggested Fair Wage", value: "—", desc: "Based on demand, distance & history." },
         ].map((c) => (
           <div key={c.title} className="glass rounded-2xl p-5 card-shadow">
             <div className="size-10 rounded-xl gradient-primary grid place-items-center mb-3">
@@ -71,11 +71,7 @@ function Matching() {
       <div className="glass rounded-2xl p-6 card-shadow">
         <h3 className="font-semibold mb-4 flex items-center gap-2">Other AI-Matched Workers <AIBadge /></h3>
         <div className="space-y-3">
-          {[
-            { name: "Mohammed Iqbal", skill: "Plumber", score: 95 },
-            { name: "Sunita Devi", skill: "Painter", score: 91 },
-            { name: "Anjali Sharma", skill: "Carpenter", score: 89 },
-          ].map((w) => (
+          {([] as { name: string; skill: string; score: number }[]).map((w) => (
             <div key={w.name} className="flex items-center gap-4 p-3 rounded-xl bg-background/40 border border-border">
               <MatchRing value={w.score} />
               <div className="flex-1">

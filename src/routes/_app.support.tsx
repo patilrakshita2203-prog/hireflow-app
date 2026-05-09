@@ -36,7 +36,7 @@ function Support() {
           <p className="mt-2 text-sm text-muted-foreground">Dial in, hear today's jobs in your language, and apply via voice. Built for low-data and feature phones.</p>
           <div className="mt-6 px-5 py-3 rounded-xl glass inline-flex items-center gap-3">
             <Volume2 className="size-5 text-accent" />
-            <span className="font-mono font-bold tracking-wider">1800-PROHANDS</span>
+            <span className="font-mono font-bold tracking-wider">—</span>
           </div>
         </div>
       </div>

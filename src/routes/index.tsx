@@ -76,9 +76,9 @@ function Landing() {
             <div className="relative glass rounded-3xl p-2 card-shadow">
               <div className="rounded-2xl bg-card/60 p-6 lg:p-10 grid md:grid-cols-3 gap-6">
                 {[
-                  { icon: Brain, title: "AI Match Score", value: "96%", note: "Electrician · 2.4 km" },
-                  { icon: ShieldCheck, title: "Trust Score", value: "94", note: "Reputation Passport" },
-                  { icon: Zap, title: "Fair Wage", value: "₹950/day", note: "AI predicted" },
+                  { icon: Brain, title: "AI Match Score", value: "—", note: "Real-time matching" },
+                  { icon: ShieldCheck, title: "Trust Score", value: "—", note: "Reputation Passport" },
+                  { icon: Zap, title: "Fair Wage", value: "—", note: "AI predicted" },
                 ].map((c) => (
                   <div key={c.title} className="rounded-xl bg-background/50 border border-border p-5 hover:-translate-y-1 transition">
                     <div className="size-10 rounded-lg gradient-primary grid place-items-center mb-3">
@@ -125,10 +125,10 @@ function Landing() {
       <section id="stats" className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { v: "180K+", l: "Verified Workers", i: Users },
-            { v: "42K", l: "Active Jobs Today", i: Briefcase },
-            { v: "96%", l: "Match Accuracy", i: Brain },
-            { v: "11min", l: "Avg. Hiring Speed", i: TrendingUp },
+            { v: "—", l: "Verified Workers", i: Users },
+            { v: "—", l: "Active Jobs Today", i: Briefcase },
+            { v: "—", l: "Match Accuracy", i: Brain },
+            { v: "—", l: "Avg. Hiring Speed", i: TrendingUp },
           ].map((s) => (
             <div key={s.l} className="glass rounded-2xl p-6 text-center">
               <s.i className="size-6 mx-auto text-primary" />
@@ -146,11 +146,7 @@ function Landing() {
           <p className="mt-3 text-muted-foreground">From single-day gigs to long-term contracts.</p>
         </div>
         <div className="mt-12 grid md:grid-cols-3 gap-5">
-          {[
-            { name: "Ravi Kumar", role: "Electrician, Bengaluru", text: "I get 3–4 jobs a week now, all within 5 km. The AI Match Score is scary accurate." },
-            { name: "Priya Mehra", role: "Site Manager, ConstructPro", text: "We hired 12 verified workers in under 20 minutes. Trust scores save us from bad hires." },
-            { name: "Mohammed Iqbal", role: "Plumber, Mumbai", text: "The reputation passport finally gives us credit for years of good work." },
-          ].map((t) => (
+          {([] as { name: string; role: string; text: string }[]).map((t) => (
             <div key={t.name} className="glass rounded-2xl p-6 card-shadow">
               <div className="flex gap-1 text-primary">
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-current" />)}

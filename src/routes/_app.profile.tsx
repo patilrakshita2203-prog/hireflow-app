@@ -7,25 +7,11 @@ export const Route = createFileRoute("/_app/profile")({
   component: Profile,
 });
 
-const SKILLS = [
-  { name: "Residential Wiring", level: 95 },
-  { name: "Switchboard Install", level: 90 },
-  { name: "Inverter Setup", level: 82 },
-  { name: "Fault Diagnosis", level: 88 },
-];
+const SKILLS: { name: string; level: number }[] = [];
 
-const TIMELINE = [
-  { date: "Apr 2026", title: "BrightHomes — Electrician", desc: "5-day residential wiring project. ⭐ 5.0 review." },
-  { date: "Mar 2026", title: "FlowPro Services — Backup work", desc: "Inverter installation, 12 units." },
-  { date: "Feb 2026", title: "CoolBreeze — Site electrician", desc: "AC commissioning support across 3 sites." },
-  { date: "Jan 2026", title: "BuildRight — Electrical wiring", desc: "New construction, 4-week contract." },
-];
+const TIMELINE: { date: string; title: string; desc: string }[] = [];
 
-const REVIEWS = [
-  { from: "BrightHomes", rating: 5, text: "Punctual, skilled, and respectful. Will hire again." },
-  { from: "FlowPro Services", rating: 5, text: "Finished ahead of schedule. Excellent fault diagnosis." },
-  { from: "CoolBreeze", rating: 4, text: "Great work, communication could be slightly faster." },
-];
+const REVIEWS: { from: string; rating: number; text: string }[] = [];
 
 function Profile() {
   return (
@@ -34,25 +20,25 @@ function Profile() {
       <div className="glass rounded-3xl p-6 lg:p-8 card-shadow relative overflow-hidden">
         <div className="absolute inset-0 gradient-primary opacity-10" />
         <div className="relative flex flex-col md:flex-row gap-6 items-start md:items-center">
-          <div className="size-24 rounded-2xl gradient-accent grid place-items-center text-3xl font-bold text-primary-foreground glow">RK</div>
+          <div className="size-24 rounded-2xl gradient-accent grid place-items-center text-3xl font-bold text-primary-foreground glow">—</div>
           <div className="flex-1">
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-2xl lg:text-3xl font-bold">Ravi Kumar</h1>
+              <h1 className="text-2xl lg:text-3xl font-bold">Worker Name</h1>
               <span className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full bg-primary/20 text-primary font-semibold">
                 <CheckCircle2 className="size-3" /> Verified
               </span>
               <AIBadge>Top 5%</AIBadge>
             </div>
-            <p className="text-sm text-muted-foreground mt-1">Senior Electrician · 8 years experience</p>
+            <p className="text-sm text-muted-foreground mt-1">—</p>
             <div className="mt-3 flex flex-wrap gap-4 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5"><MapPin className="size-4" /> Bengaluru, KA</span>
-              <span className="flex items-center gap-1.5"><Briefcase className="size-4" /> 142 jobs done</span>
-              <span className="flex items-center gap-1.5"><Star className="size-4 text-primary fill-current" /> 4.9 (128 reviews)</span>
+              <span className="flex items-center gap-1.5"><MapPin className="size-4" /> —</span>
+              <span className="flex items-center gap-1.5"><Briefcase className="size-4" /> — jobs done</span>
+              <span className="flex items-center gap-1.5"><Star className="size-4 text-primary fill-current" /> —</span>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 w-full md:w-auto">
-            <Card label="Trust Score" value="92" icon={<ShieldCheck className="size-5" />} />
-            <Card label="Reputation" value="A+" icon={<Award className="size-5" />} />
+            <Card label="Trust Score" value="—" icon={<ShieldCheck className="size-5" />} />
+            <Card label="Reputation" value="—" icon={<Award className="size-5" />} />
           </div>
         </div>
       </div>
