@@ -27,10 +27,10 @@ function WorkerDashboard() {
 
       {/* Stats */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Trust Score" value="92" sub="+4 this week" icon={<ShieldCheck className="size-5" />} />
-        <StatCard label="Daily Wage Prediction" value="₹1,050" sub="Above local avg." icon={<Wallet className="size-5" />} accent="accent" />
-        <StatCard label="Profile Completion" value="78%" sub="Add 2 more skills" icon={<TrendingUp className="size-5" />} accent="secondary" />
-        <StatCard label="Active Applications" value="6" sub="2 shortlisted" icon={<Briefcase className="size-5" />} />
+        <StatCard label="Trust Score" value="—" icon={<ShieldCheck className="size-5" />} />
+        <StatCard label="Daily Wage Prediction" value="—" icon={<Wallet className="size-5" />} accent="accent" />
+        <StatCard label="Profile Completion" value="—" icon={<TrendingUp className="size-5" />} accent="secondary" />
+        <StatCard label="Active Applications" value="—" icon={<Briefcase className="size-5" />} />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
