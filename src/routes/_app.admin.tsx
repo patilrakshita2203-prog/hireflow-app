@@ -101,12 +101,6 @@ function Admin() {
               </li>
             ))}
           </ul>
-              <li key={i} className="flex gap-3">
-                <span className="mt-2 size-2 rounded-full gradient-primary shrink-0" />
-                <span>{e}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </div>
