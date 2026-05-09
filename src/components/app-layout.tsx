@@ -216,10 +216,10 @@ export function AppLayout() {
           </div>
 
           <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-border">
-            <div className="size-9 rounded-full gradient-accent grid place-items-center text-sm font-bold text-primary-foreground">RK</div>
+            <div className="size-9 rounded-full gradient-accent grid place-items-center text-sm font-bold text-primary-foreground">—</div>
             <div className="text-xs leading-tight">
-              <div className="font-semibold">Ravi Kumar</div>
-              <div className="text-muted-foreground">Electrician</div>
+              <div className="font-semibold">Guest</div>
+              <div className="text-muted-foreground">—</div>
             </div>
           </div>
         </header>
