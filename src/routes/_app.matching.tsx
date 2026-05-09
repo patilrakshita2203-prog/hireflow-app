@@ -53,9 +53,9 @@ function Matching() {
 
       <div className="grid md:grid-cols-3 gap-4">
         {[
-          { icon: Brain, title: "Skill Overlap", value: "5 / 5", desc: "All required skills present in worker profile." },
-          { icon: Sparkles, title: "Reputation", value: "Trust 92", desc: "Above local average for this category." },
-          { icon: Wallet, title: "Suggested Fair Wage", value: "₹950 – ₹1,100/day", desc: "Based on demand, distance & history." },
+          { icon: Brain, title: "Skill Overlap", value: "—", desc: "All required skills present in worker profile." },
+          { icon: Sparkles, title: "Reputation", value: "—", desc: "Above local average for this category." },
+          { icon: Wallet, title: "Suggested Fair Wage", value: "—", desc: "Based on demand, distance & history." },
         ].map((c) => (
           <div key={c.title} className="glass rounded-2xl p-5 card-shadow">
             <div className="size-10 rounded-xl gradient-primary grid place-items-center mb-3">
