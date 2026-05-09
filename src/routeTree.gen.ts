@@ -13,6 +13,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppMatchingRouteImport } from './routes/_app.matching'
 import { Route as AppDashboardWorkerRouteImport } from './routes/_app.dashboard.worker'
 import { Route as AppDashboardEmployerRouteImport } from './routes/_app.dashboard.employer'
 
@@ -35,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppMatchingRoute = AppMatchingRouteImport.update({
+  id: '/matching',
+  path: '/matching',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDashboardWorkerRoute = AppDashboardWorkerRouteImport.update({
   id: '/dashboard/worker',
   path: '/dashboard/worker',
@@ -50,6 +56,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/matching': typeof AppMatchingRoute
   '/dashboard/employer': typeof AppDashboardEmployerRoute
   '/dashboard/worker': typeof AppDashboardWorkerRoute
 }
@@ -57,6 +64,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/matching': typeof AppMatchingRoute
   '/dashboard/employer': typeof AppDashboardEmployerRoute
   '/dashboard/worker': typeof AppDashboardWorkerRoute
 }
@@ -66,6 +74,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/_app/matching': typeof AppMatchingRoute
   '/_app/dashboard/employer': typeof AppDashboardEmployerRoute
   '/_app/dashboard/worker': typeof AppDashboardWorkerRoute
 }
@@ -75,16 +84,24 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/signup'
+    | '/matching'
     | '/dashboard/employer'
     | '/dashboard/worker'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/signup' | '/dashboard/employer' | '/dashboard/worker'
+  to:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/matching'
+    | '/dashboard/employer'
+    | '/dashboard/worker'
   id:
     | '__root__'
     | '/'
     | '/_app'
     | '/login'
     | '/signup'
+    | '/_app/matching'
     | '/_app/dashboard/employer'
     | '/_app/dashboard/worker'
   fileRoutesById: FileRoutesById
@@ -126,6 +143,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/matching': {
+      id: '/_app/matching'
+      path: '/matching'
+      fullPath: '/matching'
+      preLoaderRoute: typeof AppMatchingRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/dashboard/worker': {
       id: '/_app/dashboard/worker'
       path: '/dashboard/worker'
@@ -144,11 +168,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppMatchingRoute: typeof AppMatchingRoute
   AppDashboardEmployerRoute: typeof AppDashboardEmployerRoute
   AppDashboardWorkerRoute: typeof AppDashboardWorkerRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppMatchingRoute: AppMatchingRoute,
   AppDashboardEmployerRoute: AppDashboardEmployerRoute,
   AppDashboardWorkerRoute: AppDashboardWorkerRoute,
 }
