@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Briefcase, Mail, Lock, Hammer, Building2 } from "lucide-react";
 import { useState } from "react";
 import { ref, set } from "firebase/database";
@@ -16,29 +16,36 @@ function Login() {
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [role, setRole] = useState<"worker" | "employer">("worker");
   const isLogin = mode === "login";
+  const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    try {
-      await set(ref(db, "workers/" + Date.now()), {
-        name,
-        email,
-        password,
-        role,
-      });
+  try {
+    await set(ref(db, "workers/" + Date.now()), {
+      name,
+      email,
+      password,
+      role,
+    });
 
-      alert("Profile Saved Successfully!");
-    } catch (error) {
-      console.log(error);
-      alert("Error saving profile");
+    alert("Profile Saved Successfully!");
+
+    if (role === "worker") {
+      navigate({ to: "/dashboard/worker" });
+    } else {
+      navigate({ to: "/dashboard/employer" });
     }
-  };
 
+  } catch (error) {
+    console.log(error);
+    alert("Error saving profile");
+  }
+};
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
       {/* Visual */}
