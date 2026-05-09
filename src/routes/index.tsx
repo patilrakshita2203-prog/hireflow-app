@@ -125,10 +125,10 @@ function Landing() {
       <section id="stats" className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { v: "180K+", l: "Verified Workers", i: Users },
-            { v: "42K", l: "Active Jobs Today", i: Briefcase },
-            { v: "96%", l: "Match Accuracy", i: Brain },
-            { v: "11min", l: "Avg. Hiring Speed", i: TrendingUp },
+            { v: "—", l: "Verified Workers", i: Users },
+            { v: "—", l: "Active Jobs Today", i: Briefcase },
+            { v: "—", l: "Match Accuracy", i: Brain },
+            { v: "—", l: "Avg. Hiring Speed", i: TrendingUp },
           ].map((s) => (
             <div key={s.l} className="glass rounded-2xl p-6 text-center">
               <s.i className="size-6 mx-auto text-primary" />
