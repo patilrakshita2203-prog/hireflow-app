@@ -76,9 +76,9 @@ function Landing() {
             <div className="relative glass rounded-3xl p-2 card-shadow">
               <div className="rounded-2xl bg-card/60 p-6 lg:p-10 grid md:grid-cols-3 gap-6">
                 {[
-                  { icon: Brain, title: "AI Match Score", value: "96%", note: "Electrician · 2.4 km" },
-                  { icon: ShieldCheck, title: "Trust Score", value: "94", note: "Reputation Passport" },
-                  { icon: Zap, title: "Fair Wage", value: "₹950/day", note: "AI predicted" },
+                  { icon: Brain, title: "AI Match Score", value: "—", note: "Real-time matching" },
+                  { icon: ShieldCheck, title: "Trust Score", value: "—", note: "Reputation Passport" },
+                  { icon: Zap, title: "Fair Wage", value: "—", note: "AI predicted" },
                 ].map((c) => (
                   <div key={c.title} className="rounded-xl bg-background/50 border border-border p-5 hover:-translate-y-1 transition">
                     <div className="size-10 rounded-lg gradient-primary grid place-items-center mb-3">
