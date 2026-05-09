@@ -25,13 +25,13 @@ const CATS = ["Electrical", "Plumbing", "Carpentry", "Painting", "HVAC", "Masonr
 function PostJob() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({
-    title: "Electrician — Residential",
-    category: "Electrical",
-    description: "Need 2 electricians for a 3BHK rewiring project. 2-day work.",
-    location: "Indiranagar, Bengaluru",
+    title: "",
+    category: "",
+    description: "",
+    location: "",
     radius: 8,
-    wage: 1000,
-    urgent: true,
+    wage: 0,
+    urgent: false,
   });
   const [published, setPublished] = useState(false);
 
