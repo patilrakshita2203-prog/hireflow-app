@@ -71,11 +71,7 @@ function Matching() {
       <div className="glass rounded-2xl p-6 card-shadow">
         <h3 className="font-semibold mb-4 flex items-center gap-2">Other AI-Matched Workers <AIBadge /></h3>
         <div className="space-y-3">
-          {[
-            { name: "Mohammed Iqbal", skill: "Plumber", score: 95 },
-            { name: "Sunita Devi", skill: "Painter", score: 91 },
-            { name: "Anjali Sharma", skill: "Carpenter", score: 89 },
-          ].map((w) => (
+          {([] as { name: string; skill: string; score: number }[]).map((w) => (
             <div key={w.name} className="flex items-center gap-4 p-3 rounded-xl bg-background/40 border border-border">
               <MatchRing value={w.score} />
               <div className="flex-1">
