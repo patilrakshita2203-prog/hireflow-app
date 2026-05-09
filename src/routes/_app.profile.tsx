@@ -7,25 +7,11 @@ export const Route = createFileRoute("/_app/profile")({
   component: Profile,
 });
 
-const SKILLS = [
-  { name: "Residential Wiring", level: 95 },
-  { name: "Switchboard Install", level: 90 },
-  { name: "Inverter Setup", level: 82 },
-  { name: "Fault Diagnosis", level: 88 },
-];
+const SKILLS: { name: string; level: number }[] = [];
 
-const TIMELINE = [
-  { date: "Apr 2026", title: "BrightHomes — Electrician", desc: "5-day residential wiring project. ⭐ 5.0 review." },
-  { date: "Mar 2026", title: "FlowPro Services — Backup work", desc: "Inverter installation, 12 units." },
-  { date: "Feb 2026", title: "CoolBreeze — Site electrician", desc: "AC commissioning support across 3 sites." },
-  { date: "Jan 2026", title: "BuildRight — Electrical wiring", desc: "New construction, 4-week contract." },
-];
+const TIMELINE: { date: string; title: string; desc: string }[] = [];
 
-const REVIEWS = [
-  { from: "BrightHomes", rating: 5, text: "Punctual, skilled, and respectful. Will hire again." },
-  { from: "FlowPro Services", rating: 5, text: "Finished ahead of schedule. Excellent fault diagnosis." },
-  { from: "CoolBreeze", rating: 4, text: "Great work, communication could be slightly faster." },
-];
+const REVIEWS: { from: string; rating: number; text: string }[] = [];
 
 function Profile() {
   return (
