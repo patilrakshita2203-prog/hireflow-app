@@ -155,7 +155,7 @@ function PostJob() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground flex items-center gap-2">
-              <Clock className="size-3" /> Typical first applicant in <b className="text-foreground">~7 minutes</b>.
+              <Clock className="size-3" /> AI will notify matched workers in real time.
             </p>
           </div>
         )}
