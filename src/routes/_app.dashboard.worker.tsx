@@ -16,7 +16,7 @@ function WorkerDashboard() {
     <div className="space-y-6">
       <div className="flex items-end justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">Hi, Ravi 👋</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">Welcome 👋</h1>
           <p className="text-sm text-muted-foreground">Here are AI-matched jobs near you today.</p>
         </div>
         <div className="flex gap-2">
