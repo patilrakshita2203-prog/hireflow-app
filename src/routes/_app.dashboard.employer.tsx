@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { StatCard, AIBadge } from "@/components/ui-bits";
 import { APPLICANTS, HIRING_TREND, CATEGORY_DIST } from "@/lib/demo-data";
 import { Plus, Users, Briefcase, Clock, Target, Star } from "lucide-react";
@@ -22,9 +22,9 @@ function EmployerDashboard() {
           <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">Employer Dashboard</h1>
           <p className="text-sm text-muted-foreground">AI-recommended hires, live applicants, and analytics.</p>
         </div>
-        <button className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl gradient-primary text-primary-foreground font-semibold glow">
+        <Link to="/jobs/post" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl gradient-primary text-primary-foreground font-semibold glow">
           <Plus className="size-4" /> Post a New Job
-        </button>
+        </Link>
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

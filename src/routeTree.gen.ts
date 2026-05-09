@@ -17,6 +17,7 @@ import { Route as AppSupportRouteImport } from './routes/_app.support'
 import { Route as AppProfileRouteImport } from './routes/_app.profile'
 import { Route as AppMatchingRouteImport } from './routes/_app.matching'
 import { Route as AppAdminRouteImport } from './routes/_app.admin'
+import { Route as AppJobsPostRouteImport } from './routes/_app.jobs.post'
 import { Route as AppJobsMapRouteImport } from './routes/_app.jobs.map'
 import { Route as AppDashboardWorkerRouteImport } from './routes/_app.dashboard.worker'
 import { Route as AppDashboardEmployerRouteImport } from './routes/_app.dashboard.employer'
@@ -60,6 +61,11 @@ const AppAdminRoute = AppAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AppRoute,
 } as any)
+const AppJobsPostRoute = AppJobsPostRouteImport.update({
+  id: '/jobs/post',
+  path: '/jobs/post',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppJobsMapRoute = AppJobsMapRouteImport.update({
   id: '/jobs/map',
   path: '/jobs/map',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/employer': typeof AppDashboardEmployerRoute
   '/dashboard/worker': typeof AppDashboardWorkerRoute
   '/jobs/map': typeof AppJobsMapRoute
+  '/jobs/post': typeof AppJobsPostRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/dashboard/employer': typeof AppDashboardEmployerRoute
   '/dashboard/worker': typeof AppDashboardWorkerRoute
   '/jobs/map': typeof AppJobsMapRoute
+  '/jobs/post': typeof AppJobsPostRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/_app/dashboard/employer': typeof AppDashboardEmployerRoute
   '/_app/dashboard/worker': typeof AppDashboardWorkerRoute
   '/_app/jobs/map': typeof AppJobsMapRoute
+  '/_app/jobs/post': typeof AppJobsPostRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/dashboard/employer'
     | '/dashboard/worker'
     | '/jobs/map'
+    | '/jobs/post'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/dashboard/employer'
     | '/dashboard/worker'
     | '/jobs/map'
+    | '/jobs/post'
   id:
     | '__root__'
     | '/'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/_app/dashboard/employer'
     | '/_app/dashboard/worker'
     | '/_app/jobs/map'
+    | '/_app/jobs/post'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -219,6 +231,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/jobs/post': {
+      id: '/_app/jobs/post'
+      path: '/jobs/post'
+      fullPath: '/jobs/post'
+      preLoaderRoute: typeof AppJobsPostRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/jobs/map': {
       id: '/_app/jobs/map'
       path: '/jobs/map'
@@ -251,6 +270,7 @@ interface AppRouteChildren {
   AppDashboardEmployerRoute: typeof AppDashboardEmployerRoute
   AppDashboardWorkerRoute: typeof AppDashboardWorkerRoute
   AppJobsMapRoute: typeof AppJobsMapRoute
+  AppJobsPostRoute: typeof AppJobsPostRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -261,6 +281,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDashboardEmployerRoute: AppDashboardEmployerRoute,
   AppDashboardWorkerRoute: AppDashboardWorkerRoute,
   AppJobsMapRoute: AppJobsMapRoute,
+  AppJobsPostRoute: AppJobsPostRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
@@ -274,13 +295,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
