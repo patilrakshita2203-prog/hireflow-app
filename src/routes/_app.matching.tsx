@@ -17,7 +17,7 @@ function Matching() {
         <h1 className="text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-3">
           AI Matching <AIBadge>Live</AIBadge>
         </h1>
-        <p className="text-sm text-muted-foreground">How our model matched Ravi Kumar to "Electrician — Residential" at BrightHomes.</p>
+        <p className="text-sm text-muted-foreground">How our model matches workers to jobs.</p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
