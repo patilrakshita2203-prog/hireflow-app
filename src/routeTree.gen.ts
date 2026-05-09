@@ -9,38 +9,181 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppSupportRouteImport } from './routes/_app.support'
+import { Route as AppProfileRouteImport } from './routes/_app.profile'
+import { Route as AppMatchingRouteImport } from './routes/_app.matching'
+import { Route as AppAdminRouteImport } from './routes/_app.admin'
+import { Route as AppJobsMapRouteImport } from './routes/_app.jobs.map'
+import { Route as AppDashboardWorkerRouteImport } from './routes/_app.dashboard.worker'
+import { Route as AppDashboardEmployerRouteImport } from './routes/_app.dashboard.employer'
 
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppSupportRoute = AppSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMatchingRoute = AppMatchingRouteImport.update({
+  id: '/matching',
+  path: '/matching',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminRoute = AppAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppJobsMapRoute = AppJobsMapRouteImport.update({
+  id: '/jobs/map',
+  path: '/jobs/map',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardWorkerRoute = AppDashboardWorkerRouteImport.update({
+  id: '/dashboard/worker',
+  path: '/dashboard/worker',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardEmployerRoute = AppDashboardEmployerRouteImport.update({
+  id: '/dashboard/employer',
+  path: '/dashboard/employer',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/admin': typeof AppAdminRoute
+  '/matching': typeof AppMatchingRoute
+  '/profile': typeof AppProfileRoute
+  '/support': typeof AppSupportRoute
+  '/dashboard/employer': typeof AppDashboardEmployerRoute
+  '/dashboard/worker': typeof AppDashboardWorkerRoute
+  '/jobs/map': typeof AppJobsMapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/admin': typeof AppAdminRoute
+  '/matching': typeof AppMatchingRoute
+  '/profile': typeof AppProfileRoute
+  '/support': typeof AppSupportRoute
+  '/dashboard/employer': typeof AppDashboardEmployerRoute
+  '/dashboard/worker': typeof AppDashboardWorkerRoute
+  '/jobs/map': typeof AppJobsMapRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/_app/admin': typeof AppAdminRoute
+  '/_app/matching': typeof AppMatchingRoute
+  '/_app/profile': typeof AppProfileRoute
+  '/_app/support': typeof AppSupportRoute
+  '/_app/dashboard/employer': typeof AppDashboardEmployerRoute
+  '/_app/dashboard/worker': typeof AppDashboardWorkerRoute
+  '/_app/jobs/map': typeof AppJobsMapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/admin'
+    | '/matching'
+    | '/profile'
+    | '/support'
+    | '/dashboard/employer'
+    | '/dashboard/worker'
+    | '/jobs/map'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/admin'
+    | '/matching'
+    | '/profile'
+    | '/support'
+    | '/dashboard/employer'
+    | '/dashboard/worker'
+    | '/jobs/map'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/login'
+    | '/signup'
+    | '/_app/admin'
+    | '/_app/matching'
+    | '/_app/profile'
+    | '/_app/support'
+    | '/_app/dashboard/employer'
+    | '/_app/dashboard/worker'
+    | '/_app/jobs/map'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +191,85 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/support': {
+      id: '/_app/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof AppSupportRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/profile': {
+      id: '/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/matching': {
+      id: '/_app/matching'
+      path: '/matching'
+      fullPath: '/matching'
+      preLoaderRoute: typeof AppMatchingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin': {
+      id: '/_app/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AppAdminRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/jobs/map': {
+      id: '/_app/jobs/map'
+      path: '/jobs/map'
+      fullPath: '/jobs/map'
+      preLoaderRoute: typeof AppJobsMapRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard/worker': {
+      id: '/_app/dashboard/worker'
+      path: '/dashboard/worker'
+      fullPath: '/dashboard/worker'
+      preLoaderRoute: typeof AppDashboardWorkerRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard/employer': {
+      id: '/_app/dashboard/employer'
+      path: '/dashboard/employer'
+      fullPath: '/dashboard/employer'
+      preLoaderRoute: typeof AppDashboardEmployerRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAdminRoute: typeof AppAdminRoute
+  AppMatchingRoute: typeof AppMatchingRoute
+  AppProfileRoute: typeof AppProfileRoute
+  AppSupportRoute: typeof AppSupportRoute
+  AppDashboardEmployerRoute: typeof AppDashboardEmployerRoute
+  AppDashboardWorkerRoute: typeof AppDashboardWorkerRoute
+  AppJobsMapRoute: typeof AppJobsMapRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAdminRoute: AppAdminRoute,
+  AppMatchingRoute: AppMatchingRoute,
+  AppProfileRoute: AppProfileRoute,
+  AppSupportRoute: AppSupportRoute,
+  AppDashboardEmployerRoute: AppDashboardEmployerRoute,
+  AppDashboardWorkerRoute: AppDashboardWorkerRoute,
+  AppJobsMapRoute: AppJobsMapRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
