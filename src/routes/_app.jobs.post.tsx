@@ -210,9 +210,9 @@ function Published() {
       <h1 className="text-3xl font-bold">Your job is live!</h1>
       <p className="text-muted-foreground">AI is notifying matched workers via app, WhatsApp, and IVR right now.</p>
       <div className="grid sm:grid-cols-3 gap-3 text-left">
-        <Mini k="Notified" v="48 workers" icon={<Users className="size-4" />} />
-        <Mini k="ETA first applicant" v="~7 min" icon={<Clock className="size-4" />} />
-        <Mini k="Match strength" v="96%" icon={<Sparkles className="size-4" />} />
+        <Mini k="Notified" v="—" icon={<Users className="size-4" />} />
+        <Mini k="ETA first applicant" v="—" icon={<Clock className="size-4" />} />
+        <Mini k="Match strength" v="—" icon={<Sparkles className="size-4" />} />
       </div>
       <div className="flex justify-center gap-3 pt-2">
         <Link to="/dashboard/employer" className="px-5 py-2.5 rounded-xl text-sm font-semibold gradient-primary text-primary-foreground glow">View Dashboard</Link>
