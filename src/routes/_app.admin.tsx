@@ -12,11 +12,7 @@ export const Route = createFileRoute("/_app/admin")({
   component: Admin,
 });
 
-const PERF = [
-  { name: "Match Accuracy", value: 96, fill: "oklch(0.74 0.18 165)" },
-  { name: "Trust Coverage", value: 88, fill: "oklch(0.72 0.2 220)" },
-  { name: "Response Rate", value: 81, fill: "oklch(0.68 0.2 285)" },
-];
+const PERF: { name: string; value: number; fill: string }[] = [];
 
 function Admin() {
   return (
