@@ -33,7 +33,7 @@ function Matching() {
             <div className="absolute inset-0 gradient-primary blur-2xl opacity-50" />
             <div className="relative size-32 rounded-full gradient-primary grid place-items-center glow animate-pulse-glow">
               <div className="text-center">
-                <div className="text-4xl font-bold text-primary-foreground">96%</div>
+                <div className="text-4xl font-bold text-primary-foreground">—</div>
                 <div className="text-[10px] uppercase tracking-widest text-primary-foreground/80">AI Match</div>
               </div>
             </div>
