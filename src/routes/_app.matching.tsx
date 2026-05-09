@@ -7,8 +7,8 @@ export const Route = createFileRoute("/_app/matching")({
   component: Matching,
 });
 
-const SKILLS = ["Wiring", "Switchboard install", "Electrical safety", "Inverter setup", "Fault diagnosis"];
-const REQS = ["Residential wiring", "Switchboards", "Safety certified", "Inverter knowledge", "Local language"];
+const SKILLS: string[] = [];
+const REQS: string[] = [];
 
 function Matching() {
   return (
