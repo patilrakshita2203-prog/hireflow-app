@@ -72,9 +72,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
           <div className="mt-8 grid grid-cols-3 gap-4">
             {[
-              ["180K+", "Workers"],
-              ["42K", "Active jobs"],
-              ["96%", "Match rate"],
+              ["—", "Workers"],
+              ["—", "Active jobs"],
+              ["—", "Match rate"],
             ].map(([v, l]) => (
               <div
                 key={l}
