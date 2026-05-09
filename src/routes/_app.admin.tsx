@@ -94,13 +94,13 @@ function Admin() {
         <div className="glass rounded-2xl p-5 card-shadow">
           <h2 className="font-semibold text-lg mb-4 flex items-center gap-2"><Activity className="size-4 text-primary" /> Recent Events</h2>
           <ul className="space-y-3 text-sm">
-            {[
-              "Ravi Kumar matched at 96% — BrightHomes",
-              "12 new workers verified in Mumbai",
-              "Trust score recalibrated for HVAC category",
-              "WhatsApp bot served 1,204 queries today",
-              "AI model v2.3 deployed (+1.4% accuracy)",
-            ].map((e, i) => (
+            {[].map((e: string, i: number) => (
+              <li key={i} className="flex gap-3">
+                <span className="mt-2 size-2 rounded-full gradient-primary shrink-0" />
+                <span>{e}</span>
+              </li>
+            ))}
+          </ul>
               <li key={i} className="flex gap-3">
                 <span className="mt-2 size-2 rounded-full gradient-primary shrink-0" />
                 <span>{e}</span>
