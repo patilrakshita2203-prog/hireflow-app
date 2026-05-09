@@ -25,10 +25,10 @@ function Admin() {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Workers" value="184,302" sub="+2,418 this week" icon={<Users className="size-5" />} />
-        <StatCard label="Active Jobs" value="42,118" sub="Live now" icon={<Briefcase className="size-5" />} accent="accent" />
-        <StatCard label="Avg. Hiring Speed" value="11 min" sub="−24% MoM" icon={<Clock className="size-5" />} accent="secondary" />
-        <StatCard label="AI Match Accuracy" value="96.2%" sub="+1.4 pts" icon={<Brain className="size-5" />} />
+        <StatCard label="Total Workers" value="—" icon={<Users className="size-5" />} />
+        <StatCard label="Active Jobs" value="—" icon={<Briefcase className="size-5" />} accent="accent" />
+        <StatCard label="Avg. Hiring Speed" value="—" icon={<Clock className="size-5" />} accent="secondary" />
+        <StatCard label="AI Match Accuracy" value="—" icon={<Brain className="size-5" />} />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
