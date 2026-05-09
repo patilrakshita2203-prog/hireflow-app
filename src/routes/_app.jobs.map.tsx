@@ -54,7 +54,7 @@ function JobsMap() {
             );
           })}
           <div className="absolute bottom-4 left-4 glass rounded-lg px-3 py-2 text-xs">
-            📍 Bengaluru · 5–10 km radius
+            📍 Your area · 5–10 km radius
           </div>
         </div>
 
