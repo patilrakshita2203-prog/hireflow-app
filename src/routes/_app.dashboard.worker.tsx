@@ -3,8 +3,15 @@ import { StatCard, AIBadge, MatchRing } from "@/components/ui-bits";
 import { JOBS, CATEGORIES, NOTIFICATIONS } from "@/lib/demo-data";
 import {
   Briefcase, Wallet, ShieldCheck, TrendingUp, MapPin, Clock, Bell,
-  CheckCircle2, Zap,
+  CheckCircle2, Zap, Calendar, Award, Target, MessageCircle, Phone,
+  FileText, GraduationCap, Languages, Headphones, Wifi, BatteryCharging,
 } from "lucide-react";
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
+
+const EARNINGS: { day: string; amount: number }[] = [];
+const SHIFTS: { id: string; title: string; time: string; location: string }[] = [];
+const ACHIEVEMENTS: { id: string; title: string; desc: string; icon: React.ReactNode }[] = [];
+const SKILLS_PROG: { name: string; level: number }[] = [];
 
 export const Route = createFileRoute("/_app/dashboard/worker")({
   head: () => ({ meta: [{ title: "Worker Dashboard — ProHands" }] }),
