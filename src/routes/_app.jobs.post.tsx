@@ -125,7 +125,7 @@ function PostJob() {
               <input type="range" min={400} max={2500} step={50} value={form.wage} onChange={(e) => update("wage", +e.target.value)} className="w-full accent-primary" />
               <div className="mt-2 text-xs text-muted-foreground flex items-center gap-2">
                 <Sparkles className="size-3 text-primary" />
-                AI suggests <span className="font-semibold text-foreground">₹950 – ₹1,100/day</span> for this category & area.
+                AI suggests a fair wage range for this category & area.
               </div>
             </Field>
           </div>
