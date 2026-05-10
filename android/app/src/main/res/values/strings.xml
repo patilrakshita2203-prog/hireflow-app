@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">hireflow</string>
+    <string name="title_activity_main">hireflow</string>
+    <string name="package_name">com.hireflow.app</string>
+    <string name="custom_url_scheme">com.hireflow.app</string>
+</resources>
